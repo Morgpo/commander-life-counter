@@ -14,7 +14,7 @@ Open the [live version](https://morgpo.github.io/commander-life-counter/), or do
 - **Undo:** covers life, damage, poison and New game. Quick repeat taps undo as one step.
 - **Setup:** player count, starting life (20, 25, 30 or 40), names and panel rotation.
 
-The screen stays on while the counter is open, in browsers that support it. On iPhone and iPad, tap a panel once after opening to start it. The current game is saved in the browser's local storage, so a reload keeps it. Undo history is not saved.
+The screen stays on while the counter is open, in browsers that support it. The current game is saved in the browser's local storage, so a reload keeps it. Undo history is not saved.
 
 ## Known gap
 
