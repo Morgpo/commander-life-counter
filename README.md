@@ -2,7 +2,7 @@
 
 A life counter for Magic: The Gathering Commander games. One phone in the middle of the table, 2 to 6 players, each panel turned to face its seat.
 
-It's a single `index.html` with no build step. The only thing it loads is a Google Font, and it falls back to a system font offline.
+It's a single `index.html` with no build step. Besides its tab icon, the only thing it loads is a Google Font, and it falls back to a system font offline.
 
 ## Use it
 
