@@ -213,6 +213,10 @@ $('new').onclick=()=>{mark();S.p=fresh(S.start);deltas={};paint();save();say('Ne
 document.querySelectorAll('.done').forEach(b=>b.onclick=hide);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&(!$('dsheet').hidden||!$('ssheet').hidden))hide()});
 wide.addEventListener('change',()=>{build();if(open>=0)turn($('dsheet'),place(open).r)});
+// Keep the screen on. Browsers drop the lock when the page is hidden, and may refuse it, so ask again on return or tap
+let lock;
+const awake=async()=>{if(document.hidden||lock&&!lock.released)return;try{lock=await navigator.wakeLock?.request('screen')}catch(e){}};
+document.addEventListener('visibilitychange',awake);addEventListener('pointerdown',awake);awake();
 const start=d=>{
   let s=d?.S;if(!ok(s))try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(ok(s))S={...S,...s};if(Array.isArray(d?.hist))hist=d.hist;build();

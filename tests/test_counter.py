@@ -107,3 +107,21 @@ def test_player_count(page, count):
     page.locator("#pn button", has_text=str(count)).click()
     page.locator("#ssheet .done").click()
     assert page.locator(".seat").count() == count
+
+
+def test_screen_stays_awake(page):
+    # Fake wake lock: the first request is refused, as on low battery
+    page.add_init_script("""
+        window.locks = []; window.asked = 0;
+        Object.defineProperty(navigator, 'wakeLock', {value: {request: async () => {
+            if (!window.asked++) throw new Error('refused');
+            const lock = {released: false}; window.locks.push(lock); return lock;
+        }}});
+    """)
+    page.reload(wait_until="domcontentloaded")
+    assert page.evaluate("[asked, locks.length]") == [1, 0]
+    tap(page, 0, 0, times=2)
+    assert page.evaluate("[asked, locks.length]") == [2, 1]
+    # The browser drops the lock when the page is hidden
+    page.evaluate("locks[0].released = true; document.dispatchEvent(new Event('visibilitychange'))")
+    assert page.evaluate("[asked, locks.length]") == [3, 2]
