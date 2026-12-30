@@ -6,7 +6,7 @@ It's a single `index.html` with no build step. The only thing it loads is a Goog
 
 ## Use it
 
-Open `index.html` in a browser.
+Open the [live version](https://morgpo.github.io/commander-life-counter/), or download `index.html` and open it in a browser.
 
 - **Life:** tap the left half of a panel to lose 1, the right half to gain 1. Hold for 10 at a time.
 - **Damage:** tracks commander damage per opponent, plus poison. Commander damage comes off life automatically.
