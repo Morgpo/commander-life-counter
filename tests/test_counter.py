@@ -125,3 +125,22 @@ def test_screen_stays_awake(page):
     # The browser drops the lock when the page is hidden
     page.evaluate("locks[0].released = true; document.dispatchEvent(new Event('visibilitychange'))")
     assert page.evaluate("[asked, locks.length]") == [3, 2]
+
+
+def test_ios_also_plays_a_silent_video(page):
+    # WebKit only keeps the screen on for a playing video that is unmuted and not looping
+    tap(page, 0, 0)
+    assert page.locator("#awake").count() == 0
+    page.add_init_script("""
+        window.plays = 0; window.stopped = true;
+        Object.defineProperty(navigator, 'standalone', {value: true});
+        Object.defineProperty(HTMLMediaElement.prototype, 'paused', {get: () => stopped});
+        HTMLMediaElement.prototype.play = async () => { plays++; stopped = false; };
+    """)
+    page.reload(wait_until="domcontentloaded")
+    tap(page, 0, 0, times=2)
+    assert page.evaluate("plays") == 1
+    assert page.evaluate("[awake.muted, awake.loop, awake.playsInline]") == [False, False, True]
+    # iOS pauses it in the background
+    page.evaluate("stopped = true; document.dispatchEvent(new Event('visibilitychange'))")
+    assert page.evaluate("plays") == 2
